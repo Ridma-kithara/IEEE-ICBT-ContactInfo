@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact — IEEE ICBT Student Branch</title>
+
+  <meta name="description" content="Reach out to the IEEE ICBT Student Branch for collaborations, events, technical activities, or general inquiries.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root{
+      --ieee-blue:#00629b;
+
+      --neon-blue:#3b82f6;
+
+      --neon-purple:#8b5cf6;
+
+      --text:#ffffff;
+
+      --muted:#a1a1aa;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Inter',sans-serif;
+    }
+
+    body{
+      background:#000;
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    /* BACKDROP */
+
+    .bg-grid{
+      position:absolute;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size:50px 50px;
+      mask-image:radial-gradient(80% 50% at 50% 0, #000 40%, transparent 100%);
+      -webkit-mask-image:radial-gradient(80% 50% at 50% 0, #000 40%, transparent 100%);
+    }
+
+    .spotlight{
+      position:absolute;
+      top:0;
+      left:50%;
+      transform:translateX(-50%);
+      width:100vw;
+      height:80vh;
+      z-index:0;
+      pointer-events:none;
+      background:radial-gradient(circle at 50% 0, rgba(59,130,246,0.15) 0%, transparent 60%);
+    }
+
+    .orb{
+      position:absolute;
+      border-radius:50%;
+      z-index:0;
+      pointer-events:none;
+      animation:float 6s ease-in-out infinite;
+    }
+
+    .orb-blue{
+      width:128px;
+      height:128px;
+      background:rgba(59,130,246,0.1);
+      filter:blur(40px);
+      top:20%;
+      left:15%;
+      animation-delay:0s;
+    }
+
+    .orb-purple{
+      width:192px;
+      height:192px;
+      background:rgba(139,92,246,0.1);
+      filter:blur(64px);
+      bottom:20%;
+      right:15%;
+      animation-delay:2s;
+    }
+
+    .orb-blue-sm{
+      width:64px;
+      height:64px;
+      background:rgba(96,165,250,0.2);
+      filter:blur(24px);
+      top:40%;
+      right:25%;
+      animation-delay:4s;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0) rotate(0)}
+      50%{transform:translateY(-20px) rotate(5deg)}
+    }
+
+    /* CONTACT PAGE */
+
+    .contact-page{
+      position:relative;
+      min-height:100vh;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      padding:40px 20px;
+
+      background:#000;
+      overflow:hidden;
+    }
+
+    .contact-box{
+      position:relative;
+      z-index:1;
+
+      width:100%;
+      max-width:600px;
+
+      padding:50px;
+
+      border-radius:1.5rem;
+      border:1px solid rgba(255,255,255,0.08);
+
+      background:linear-gradient(180deg, rgba(20,20,20,0.8) 0%, rgba(5,5,5,0.8) 100%);
+
+      box-shadow:inset 0 1px rgba(255,255,255,0.1), 0 30px 80px -20px rgba(0,0,0,0.8);
+
+      backdrop-filter:blur(32px);
+      -webkit-backdrop-filter:blur(32px);
+
+      text-align:center;
+
+      opacity:0;
+      animation:1.2s cubic-bezier(.16,1,.3,1) forwards fade-up;
+    }
+
+    @keyframes fade-up{
+      from{opacity:0;transform:translateY(24px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .logo{
+      display:block;
+      width:120px;
+      height:auto;
+
+      margin:0 auto 22px;
+
+      filter:drop-shadow(0 10px 30px rgba(59,130,246,0.25));
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+
+      padding:8px 20px;
+      margin-bottom:24px;
+
+      border-radius:9999px;
+      border:1px solid rgba(59,130,246,0.3);
+
+      background:rgba(5,5,5,0.5);
+
+      box-shadow:0 0 30px rgba(59,130,246,0.2);
+
+      backdrop-filter:blur(32px);
+      -webkit-backdrop-filter:blur(32px);
+
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:0.15em;
+      text-transform:uppercase;
+      color:#d4d4d8;
+
+      transition:transform .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    .chip:hover{
+      transform:scale(1.05);
+    }
+
+    .chip .dot{
+      position:relative;
+      width:10px;
+      height:10px;
+      flex-shrink:0;
+    }
+
+    .chip .dot::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      background:#60a5fa;
+      opacity:0.75;
+      animation:ping 1.5s cubic-bezier(0,0,.2,1) infinite;
+    }
+
+    .chip .dot::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      background:#3b82f6;
+    }
+
+    @keyframes ping{
+      75%,100%{transform:scale(2.4);opacity:0}
+    }
+
+    .contact-box h1{
+      font-size:50px;
+      font-weight:900;
+      line-height:1.05;
+      letter-spacing:0.01em;
+      margin-bottom:14px;
+
+      background:linear-gradient(135deg,#60a5fa 0%,#3b82f6 50%,#8b5cf6 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      color:transparent;
+    }
+
+    .title-underline{
+      width:120px;
+      height:3px;
+      margin:0 auto 24px;
+
+      border-radius:9999px;
+
+      background:linear-gradient(90deg,#60a5fa,#3b82f6,#8b5cf6);
+      box-shadow:0 0 18px rgba(59,130,246,0.45);
+    }
+
+    .contact-box p{
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.65;
+      margin-bottom:30px;
+    }
+
+    /* CONTACT LINKS */
+
+    .contact-links{
+      display:flex;
+      flex-direction:column;
+
+      gap:12px;
+
+      margin-bottom:35px;
+    }
+
+    .contact-links a{
+      position:relative;
+      overflow:hidden;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      padding:15px 20px;
+
+      border-radius:9999px;
+      border:1px solid rgba(255,255,255,0.14);
+
+      background:#020202;
+
+      color:var(--text);
+
+      text-decoration:none;
+
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:0.2em;
+      text-transform:uppercase;
+
+      transition:transform .4s cubic-bezier(.4,0,.2,1), border-color .4s cubic-bezier(.4,0,.2,1), box-shadow .4s cubic-bezier(.4,0,.2,1);
+    }
+
+    .contact-links a::before{
+      content:"";
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:600px;
+      height:600px;
+      margin:-300px 0 0 -300px;
+
+      background:conic-gradient(from 0deg, transparent 80%, #3b82f6 100%);
+
+      animation:bento-spin 4s linear infinite;
+
+      opacity:0.2;
+
+      transition:opacity .5s;
+
+      z-index:0;
+    }
+
+    .contact-links a::after{
+      content:"";
+      position:absolute;
+      inset:1px;
+
+      border-radius:inherit;
+
+      background:#020202;
+
+      z-index:1;
+    }
+
+    .contact-links a span{
+      position:relative;
+      z-index:2;
+    }
+
+    .contact-links a:hover,
+    .contact-links a:focus-visible{
+      border-color:rgba(59,130,246,0.5);
+      box-shadow:0 0 30px rgba(59,130,246,0.25);
+      transform:scale(1.02);
+    }
+
+    .contact-links a:hover::before,
+    .contact-links a:focus-visible::before{
+      opacity:1;
+    }
+
+    .contact-links a:active{
+      transform:scale(0.99);
+    }
+
+    .contact-links a:focus-visible{
+      outline:2px solid rgba(96,165,250,0.6);
+      outline-offset:3px;
+    }
+
+    @keyframes bento-spin{
+      to{transform:rotate(360deg)}
+    }
+
+    /* BACK BUTTON */
+
+    .back-link{
+      display:inline-block;
+
+      margin-top:25px;
+
+      color:var(--muted);
+
+      text-decoration:none;
+
+      font-size:12px;
+      font-weight:600;
+      letter-spacing:0.2em;
+      text-transform:uppercase;
+
+      transition:color .3s;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible{
+      color:#fff;
+    }
+
+    .back-link:focus-visible{
+      outline:2px solid rgba(96,165,250,0.6);
+      outline-offset:3px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .contact-box{
+        padding:35px 25px;
+      }
+
+      .logo{
+        width:100px;
+        margin-bottom:18px;
+      }
+
+      .contact-box h1{
+        font-size:38px;
+      }
+
+    }
+
+    @media(max-width:480px){
+
+      .chip{
+        font-size:10px;
+        letter-spacing:0.12em;
+        padding:7px 16px;
+        gap:9px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion:reduce){
+
+      *, *::before, *::after{
+        animation:none !important;
+        transition:none !important;
+      }
+
+      .contact-box{
+        opacity:1;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main class="contact-page">
+
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="orb orb-blue" aria-hidden="true"></div>
+    <div class="orb orb-purple" aria-hidden="true"></div>
+    <div class="orb orb-blue-sm" aria-hidden="true"></div>
+
+    <div class="contact-box">
+
+      <img class="logo" src="ieee-day-logo.webp" alt="IEEE Day logo" width="120" height="121">
+
+      <h3 class="chip"><span class="dot" aria-hidden="true"></span>IEEE ICBT STUDENT BRANCH</h3>
+
+      <h1>CONTACT</h1>
+
+      <div class="title-underline" aria-hidden="true"></div>
+
+      <p>
+        Reach out to the IEEE ICBT Student Branch for collaborations, events, technical activities, or general inquiries.
+      </p>
+
+      <div class="contact-links">
+
+        <a href="https://www.linkedin.com/company/ieee-icbt/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span></a>
+
+        <a href="https://whatsapp.com/channel/0029VbDrXj0L2AU6kvoeLl0m" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span></a>
+
+        <a href="https://web.facebook.com/ieee.icbt" target="_blank" rel="noopener noreferrer"><span>Facebook</span></a>
+
+        <!-- REPLACE: placeholder URL — set to the official IEEE ICBT Instagram profile URL -->
+        <a href="#REPLACE_WITH_INSTAGRAM_URL" target="_blank" rel="noopener noreferrer"><span>Instagram</span></a>
+
+      </div>
+
+      <!-- Back to home — configured to https://ieee.y4z.dev -->
+      <a class="back-link" href="https://ieee.y4z.dev">
+        &larr; BACK TO HOME
+      </a>
+
+    </div>
+
+  </main>
+
+</body>
+
+</html>
